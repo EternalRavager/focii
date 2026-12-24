@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <title>Focii</title>
+    <link rel="stylesheet" href="ui.css">
+    <link rel="stylesheet" href="popup.css">
+    <script type="module" src="popup.js"></script>
+  </head>
+  <body>
+    <header class="row between">
+      <div class="brand"><img src="../../icons/icon-48.png" width="24" height="24" alt=""><h1>Focii</h1></div>
+      <nav class="row">
+        <button type="button" class="link" id="open-stats">Stats</button>
+        <button type="button" class="link" id="open-options">Options</button>
+      </nav>
+      <label class="switch"><span id="tracking-label">Tracking</span><input type="checkbox" role="switch" id="tracking"></label>
+    </header>
+
+    <p id="error" class="error" role="alert" hidden></p>
+
+    <main class="stack">
+      <section class="card" id="site" aria-label="Current site" hidden>
+        <div class="row between">
+          <strong class="host" id="site-host"></strong>
+          <span id="site-time"></span>
+        </div>
+        <p class="muted small" id="site-note" hidden></p>
+        <div class="row" id="site-actions">
+          <button type="button" id="block"></button>
+          <button type="button" id="ignore"></button>
+        </div>
+      </section>
+
+      <section class="card" aria-labelledby="focus-title">
+        <div class="row between">
+          <h2 id="focus-title">Focus session</h2>
+          <strong id="focus-left" role="timer" hidden></strong>
+        </div>
+        <form id="focus-form" class="row wrap">
+          <label class="row"><input type="number" id="focus-minutes" min="1" max="240" required> min</label>
+          <select id="focus-mode" aria-label="What to block during the session">
+            <option value="block">Block my block list</option>
+            <option value="allow">Allow only my allowed sites</option>
+          </select>
+          <button class="primary" id="focus-start">Start</button>
+        </form>
+        <div id="focus-active" class="row between" hidden>
+          <span class="muted small" id="focus-note"></span>
+          <button type="button" id="focus-end">End session</button>
+        </div>
+      </section>
+
+      <section class="card" aria-labelledby="usage-title">
+        <h2 class="visually-hidden" id="usage-title">Time per site</h2>
+        <div class="row between">
+          <div class="segments" role="group" aria-label="Period">
+            <button type="button" data-mode="today">Today</button>
+            <button type="button" data-mode="average">Average</button>
+            <button type="button" data-mode="all">All time</button>
+          </div>
+          <strong id="total"></strong>
+        </div>
+        <ol id="sites"></ol>
+        <p id="empty" class="muted" hidden></p>
+        <p id="usage-note" class="muted small" hidden></p>
+      </section>
+    </main>
+
+    <footer>
+      <button type="button" id="quote"></button>
+    </footer>
+  </body>
+</html>

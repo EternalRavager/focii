@@ -1,0 +1,24 @@
+/* Chrome limits popups to 600px high, so this layout stays compact. */
+body { width: 380px; padding: 12px 14px; }
+header { margin-bottom: 10px; }
+nav { margin-left: auto; margin-right: 6px; }
+h1 { font-size: 18px; }
+.stack { gap: 10px; }
+.card { padding: 12px; }
+#error { margin-bottom: 10px; }
+#site-actions, #focus-form, #focus-active { margin-top: 10px; }
+#site-time { flex: none; font-weight: 600; }
+#focus-form select { flex: 1; min-width: 0; }
+#focus-form input { width: 62px; }
+#focus-left { font-size: 18px; font-variant-numeric: tabular-nums; }
+
+#sites li { display: grid; grid-template-columns: 1fr auto; gap: 3px 12px; margin-top: 7px; }
+#sites .time { font-variant-numeric: tabular-nums; }
+.bar { grid-column: 1 / -1; height: 5px; border-radius: 0 4px 4px 0; background: var(--track); }
+.bar span { display: block; height: 100%; min-width: 2px; border-radius: 0 4px 4px 0; background: var(--series); }
+.bar .other { background: var(--control-line); }
+#empty, #usage-note { margin-top: 12px; }
+
+#quote { width: 100%; margin-top: 6px; border: 0; background: none; color: var(--muted); font-size: 12.5px; }
+#quote:hover { color: var(--text); }
+#quote cite { display: block; font-size: 12px; }

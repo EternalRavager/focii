@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Focii options</title>
+    <link rel="icon" href="../../icons/icon-32.png">
+    <link rel="stylesheet" href="ui.css">
+    <link rel="stylesheet" href="options.css">
+    <script type="module" src="options.js"></script>
+  </head>
+  <body>
+    <div class="page">
+      <header class="row between wrap">
+        <div class="brand"><img src="../../icons/icon-48.png" width="32" height="32" alt=""><h1>Options</h1></div>
+        <button type="button" id="open-stats">Stats</button>
+      </header>
+      <p class="muted" id="intro">Changes are saved as you make them. Everything stays on this device.</p>
+
+      <main class="stack">
+        <section class="card" aria-labelledby="block-title">
+          <h2 id="block-title">Blocked sites</h2>
+          <p class="muted">Adding a site also covers its subdomains, so youtube.com includes m.youtube.com.</p>
+          <div data-list="blocklist" data-label="Site to block" data-empty="No blocked sites."></div>
+          <fieldset>
+            <legend>When to block them</legend>
+            <label class="row"><input type="radio" name="blockWhen" value="always"> Always</label>
+            <label class="row"><input type="radio" name="blockWhen" value="focus"> Only during focus sessions</label>
+          </fieldset>
+        </section>
+
+        <section class="card" aria-labelledby="allow-title">
+          <h2 id="allow-title">Allowed sites for focus sessions</h2>
+          <p class="muted">When you start a session with “Allow only my allowed sites”, everything else is blocked until it ends. Sites that are always blocked stay blocked.</p>
+          <div data-list="allowlist" data-label="Site to allow" data-empty="No allowed sites."></div>
+        </section>
+
+        <section class="card" aria-labelledby="limits-title">
+          <h2 id="limits-title">Daily limits</h2>
+          <p class="muted">You get a warning shortly before a site’s time runs out. Then it is blocked until midnight.</p>
+          <form id="limit-form" class="row wrap" novalidate>
+            <label class="visually-hidden" for="limit-domain">Site to limit</label>
+            <input type="text" id="limit-domain" placeholder="example.com" autocomplete="off" spellcheck="false">
+            <label class="row"><input type="number" id="limit-minutes" min="1" max="1440" value="30"> min a day</label>
+            <button>Add</button>
+          </form>
+          <p class="error small" id="limit-error" role="alert" hidden></p>
+          <ul id="limits" class="items"></ul>
+        </section>
+
+        <section class="card" aria-labelledby="tracking-title">
+          <h2 id="tracking-title">Time tracking</h2>
+          <label class="switch"><input type="checkbox" role="switch" id="tracking"> Track time on sites</label>
+          <h3>Ignored sites</h3>
+          <p class="muted">Time on these sites is not counted, and earlier records are hidden from your stats.</p>
+          <div data-list="ignorelist" data-label="Site to ignore" data-empty="No ignored sites."></div>
+          <button type="button" class="danger" id="delete-ignored">Delete earlier records of ignored sites…</button>
+        </section>
+
+        <section class="card" aria-labelledby="breaks-title">
+          <h2 id="breaks-title">Break reminders</h2>
+          <p class="muted">Counts tracked browsing. Stepping away for five minutes starts the count again, and reminders wait until a focus session ends.</p>
+          <label class="switch"><input type="checkbox" role="switch" id="breaksEnabled"> Remind me to take breaks</label>
+          <label class="row field">After <input type="number" id="breakMinutes" data-number min="5" max="240"> minutes</label>
+        </section>
+
+        <section class="card" aria-labelledby="display-title">
+          <h2 id="display-title">Display</h2>
+          <label class="switch"><input type="checkbox" role="switch" id="showBadge"> Show today’s minutes on the toolbar icon</label>
+          <label class="row field">Show the top <input type="number" id="chartLimit" data-number min="1" max="50"> sites in the popup</label>
+          <p><button type="button" class="link" id="shortcuts">Change keyboard shortcuts</button></p>
+        </section>
+
+        <section class="card" aria-labelledby="data-title">
+          <h2 id="data-title">Your data</h2>
+          <p class="muted">A JSON backup holds your settings and history. CSV holds history only, for use in a spreadsheet.</p>
+          <div class="row wrap">
+            <button type="button" id="export-json">Export JSON</button>
+            <button type="button" id="export-csv">Export CSV</button>
+            <button type="button" id="import">Import JSON…</button>
+            <input type="file" id="import-file" accept=".json,application/json" hidden>
+            <button type="button" class="danger" id="clear">Delete all history…</button>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <p id="status" role="status"></p>
+
+    <dialog id="confirm" aria-labelledby="confirm-title">
+      <form method="dialog">
+        <h2 id="confirm-title"></h2>
+        <p id="confirm-text"></p>
+        <label class="row" id="confirm-option" hidden><input type="checkbox"> <span></span></label>
+        <div class="row">
+          <button value="cancel">Cancel</button>
+          <button value="ok" id="confirm-ok"></button>
+        </div>
+      </form>
+    </dialog>
+  </body>
+</html>
