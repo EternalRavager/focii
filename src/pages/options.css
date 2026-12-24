@@ -1,0 +1,29 @@
+.page > header { margin-bottom: 8px; }
+#intro { margin-bottom: 20px; }
+.card { padding: 20px; }
+.card > * + * { margin-top: 12px; }
+.card > h2 + p { margin-top: 4px; }
+h3 { padding-top: 8px; font-size: 14px; }
+
+fieldset { display: grid; gap: 8px; margin: 16px 0 0; padding: 0; border: 0; }
+legend { padding: 0 0 8px; font-weight: 600; }
+form.row input[type="text"] { flex: 1 1 200px; max-width: 320px; }
+
+.items { margin-top: 10px; }
+.items li { display: flex; align-items: center; gap: 12px; padding: 6px 0; border-top: 1px solid var(--line); }
+.items li .host { flex: 1; }
+.items li.none { color: var(--muted); }
+
+#status {
+  position: fixed;
+  bottom: 20px;
+  left: 50%;
+  max-width: calc(100vw - 32px);
+  padding: 9px 16px;
+  border-radius: 8px;
+  background: var(--text);
+  color: var(--page);
+  transform: translateX(-50%);
+}
+#status:empty { padding: 0; }
+#status.error { background: var(--danger); color: var(--page); }

@@ -1,0 +1,5 @@
+body { display: grid; min-height: 100vh; place-items: center; padding: 24px; }
+main { display: grid; justify-items: center; gap: 12px; max-width: 520px; text-align: center; }
+.row { margin-top: 8px; }
+#quote { margin-top: 32px; border: 0; background: none; color: var(--muted); }
+#quote cite { display: block; margin-top: 4px; font-size: 12.5px; }

@@ -33,7 +33,7 @@
       "suggested_key": { "default": "Alt+Shift+F" }
     },
     "toggle-tracking": {
-      "suggested_key": { "default": "Alt+Shift+P" },
+      "suggested_key": { "default": "Alt+Shift+O" },
       "description": "Pause or resume time tracking"
     }
   },

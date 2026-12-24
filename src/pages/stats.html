@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Focii stats</title>
+    <link rel="icon" href="../../icons/icon-32.png">
+    <link rel="stylesheet" href="ui.css">
+    <link rel="stylesheet" href="stats.css">
+    <script type="module" src="stats.js"></script>
+  </head>
+  <body>
+    <div class="page">
+      <header class="row between wrap">
+        <div class="brand"><img src="../../icons/icon-48.png" width="32" height="32" alt=""><h1>Stats</h1></div>
+        <button type="button" id="open-options">Options</button>
+      </header>
+
+      <main class="stack">
+        <div class="segments" role="group" aria-label="Date range">
+          <button type="button" data-days="7">Last 7 days</button>
+          <button type="button" data-days="30">Last 30 days</button>
+        </div>
+
+        <p id="error" class="error" role="alert" hidden></p>
+        <p id="empty" class="card muted" hidden>No time recorded in this period yet.</p>
+
+        <div id="report" class="stack" hidden>
+          <dl id="tiles"></dl>
+
+          <section class="card" aria-labelledby="trend-title">
+            <h2 id="trend-title">Time per day</h2>
+            <div id="chart"></div>
+            <details>
+              <summary>Show as a table</summary>
+              <table>
+                <thead><tr><th scope="col">Day</th><th scope="col">Time</th><th scope="col">Top site</th></tr></thead>
+                <tbody id="day-rows"></tbody>
+              </table>
+            </details>
+          </section>
+
+          <section class="card" aria-labelledby="sites-title">
+            <h2 id="sites-title">Sites</h2>
+            <table>
+              <thead><tr><th scope="col">Site</th><th scope="col">Time</th><th scope="col">Share</th><th scope="col">Days visited</th></tr></thead>
+              <tbody id="site-rows"></tbody>
+            </table>
+            <button type="button" class="link" id="show-all" hidden></button>
+          </section>
+        </div>
+      </main>
+    </div>
+  </body>
+</html>
